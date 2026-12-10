@@ -15,7 +15,7 @@ Ensure that when you `npm publish`, the "latest" tag is only set for the truly l
 
 Add "safe-publish-latest" to your `package.json`'s "prepublish" script, and install `in-publish`.
 
-It will only activate during an actual `npm publish` - it will silently do nothing during installs, and will error when run directly.
+It will only activate during an actual `npm publish` (or `npm stage publish`) - it will silently do nothing during installs, and will error when run directly.
 
 Example `package.json` excerpt with no other prepublish commands:
 ```json

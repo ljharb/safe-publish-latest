@@ -13,7 +13,8 @@ const options = require('yargs')
 	.argv;
 
 const inPub = require('in-publish');
-const inPublish = options['force-in-publish'] || inPub.inPublish();
+// `npm stage publish` runs publish lifecycle scripts with `npm_command` set to `stage`
+const inPublish = options['force-in-publish'] || inPub.inPublish() || process.env.npm_command === 'stage';
 const inInstall = inPub.inInstall();
 
 if (!inInstall && !inPublish) {
