@@ -55,14 +55,14 @@
 		"yargs": "^17.6.0"
 	},
 	"devDependencies": {
-		"@ljharb/eslint-config": "^21.0.0",
-		"auto-changelog": "^2.4.0",
+		"@ljharb/eslint-config": "^22.2.5",
+		"auto-changelog": "^2.7.0",
 		"eclint": "^2.8.1",
-		"eslint": "=8.8.0",
+		"eslint": "^8.57.1",
 		"mock-env": "^0.2.0",
-		"npmignore": "^0.3.0",
+		"npmignore": "^0.3.6",
 		"nyc": "^15.1.0",
-		"tape": "^5.6.1"
+		"tape": "^5.11.0"
 	},
 	"engines": {
 		"node": ">= 12"
