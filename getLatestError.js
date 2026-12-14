@@ -31,7 +31,8 @@ module.exports = async function getLatestError(name, version) {
 	try {
 		({ stdout: json } = await exec(`npm info ${name} versions --json --loglevel=info`));
 	} catch (err) {
-		if ((/^npm ERR! code E404$/m).test(err)) {
+		// npm < 10 logs `npm ERR!`; npm 10+ logs `npm error`
+		if ((/^npm (?:ERR!|error) code E404$/m).test(err)) {
 			return `v${version} is the first version published.`;
 		}
 		throw [
