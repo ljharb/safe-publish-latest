@@ -21,9 +21,14 @@ function testResult(fn, env, expected) {
 }
 
 function testError(fn, env, expected) {
-	return async (t) => mockEnv(fn, env).catch((e) => {
-		t.deepEqual(e, expected);
-	});
+	return async (t) => mockEnv(fn, env).then(
+		(result) => {
+			t.fail(`expected a rejection, but it resolved with ${JSON.stringify(result)}`);
+		},
+		(e) => {
+			t.deepEqual(e, expected);
+		},
+	);
 }
 
 test('getLatestError', (t) => {
