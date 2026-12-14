@@ -77,6 +77,20 @@ test('bin', (t) => {
 		);
 	});
 
+	t.test('package.json without a name', async (st) => {
+		const { code, stdout, stderr } = await run('publish', undefined, path.join(__dirname, 'fixtures', 'no-name'));
+		st.equal(code, 1, 'exits with an error');
+		st.equal(stdout, '', 'does not run the checks');
+		st.equal(stderr, 'Error: package name is required\n', 'explains the failure');
+	});
+
+	t.test('package.json with an invalid version', async (st) => {
+		const { code, stdout, stderr } = await run('publish', undefined, path.join(__dirname, 'fixtures', 'invalid-version'));
+		st.equal(code, 2, 'exits with an error');
+		st.equal(stdout, '', 'does not run the checks');
+		st.equal(stderr, 'Error: package version "not-a-version" is invalid.\n', 'explains the failure');
+	});
+
 	t.test('--force-in-publish', async (st) => {
 		const { code, stdout, stderr } = await run('run-script', 'foo', undefined, [
 			'--force-in-publish',

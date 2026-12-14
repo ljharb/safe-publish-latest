@@ -1,0 +1,6 @@
+#!/usr/bin/env node
+
+'use strict';
+
+console.error('npm error code E500');
+process.exitCode = 1;

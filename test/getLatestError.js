@@ -1,6 +1,7 @@
 'use strict';
 
 const test = require('tape');
+const path = require('path');
 const { morph } = require('mock-env');
 
 /** @typedef {Record<string, string | undefined> | null} Env */
@@ -124,6 +125,42 @@ test('getLatestError', (t) => {
 		null,
 		'v1.0.0 is the first version published.',
 	));
+
+	t.end();
+});
+
+/** @param {string} fixture @returns {Env} */
+function fakeNpm(fixture) {
+	return {
+		...fakeTag('latest'),
+		PATH: [
+			path.join(__dirname, 'fixtures', fixture),
+			process.env.PATH,
+		].join(path.delimiter),
+	};
+}
+
+test('getLatestError: npm failures', (t) => {
+	t.test('when `npm info` fails with something other than a 404', async (st) => {
+		const e = await mockEnv(() => getLatestError('def', '1.0.0'), fakeNpm('npm-error')).then(
+			(result) => st.fail(`expected a rejection, but it resolved with ${JSON.stringify(result)}`),
+			(err) => err,
+		);
+		st.ok(Array.isArray(e), 'rejects with an array');
+		st.equal(e[0], 'Error fetching package versions:', 'explains the failure');
+		st.ok(e[1] instanceof Error, 'includes the error');
+		st.match(String(e[1]), /npm error code E500/, 'the error includes the output from npm');
+	});
+
+	t.test('when `npm info` does not output JSON', async (st) => {
+		const e = await mockEnv(() => getLatestError('def', '1.0.0'), fakeNpm('npm-invalid-json')).then(
+			(result) => st.fail(`expected a rejection, but it resolved with ${JSON.stringify(result)}`),
+			(err) => err,
+		);
+		st.ok(Array.isArray(e), 'rejects with an array');
+		st.equal(e[0], 'Error parsing JSON from npm', 'explains the failure');
+		st.ok(e[1] instanceof SyntaxError, 'includes the parse error');
+	});
 
 	t.end();
 });
