@@ -8,7 +8,10 @@
 	"branches": 76.06,
 	"exclude": [
 		"coverage",
+		"eslint.config.mjs",
 		"operations",
-		"test"
+		"test",
+		"types",
+		"**/*.d.ts"
 	]
 }
