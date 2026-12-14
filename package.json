@@ -61,7 +61,7 @@
 		"@arethetypeswrong/cli": "^0.18.6",
 		"@ljharb/eslint-config": "^22.2.5",
 		"@ljharb/tsconfig": "^0.3.2",
-		"@types/node": "^12.20.55",
+		"@types/node": "^22.20.8",
 		"@types/semver": "^7.8.0",
 		"@types/yargs": "^17.0.35",
 		"auto-changelog": "^2.7.0",
@@ -74,7 +74,7 @@
 		"typescript": "next"
 	},
 	"engines": {
-		"node": ">= 12"
+		"node": "^22.20 || ^24.10 || >= 25"
 	},
 	"auto-changelog": {
 		"output": "CHANGELOG.md",

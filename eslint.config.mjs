@@ -1,4 +1,4 @@
-import ljharb from '@ljharb/eslint-config/flat/node/12';
+import ljharb from '@ljharb/eslint-config/flat/node/22';
 
 export default [
 	...ljharb,
