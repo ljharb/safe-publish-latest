@@ -29,7 +29,7 @@
 		"posttest": "npx npm@\">= 10.2\" audit --production",
 		"tests-only": "nyc tape 'test/*'",
 		"prelint": "eclint check $(git ls-files | xargs find 2> /dev/null | grep -vE 'node_modules|\\.git')",
-		"lint": "eslint --ext=js,mjs bin/* .",
+		"lint": "eslint .",
 		"version": "auto-changelog && git add CHANGELOG.md",
 		"postversion": "auto-changelog && git add CHANGELOG.md && git commit --no-edit --amend && git tag -f \"v$(node -e \"console.log(require('./package.json').version)\")\""
 	},
@@ -58,7 +58,7 @@
 		"@ljharb/eslint-config": "^22.2.5",
 		"auto-changelog": "^2.7.0",
 		"eclint": "^2.8.1",
-		"eslint": "^8.57.1",
+		"eslint": "^10.16.0",
 		"mock-env": "^0.2.0",
 		"npmignore": "^0.3.6",
 		"nyc": "^15.1.0",
