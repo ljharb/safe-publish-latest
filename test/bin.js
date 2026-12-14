@@ -6,7 +6,9 @@ const { execFile } = require('child_process');
 
 const bin = path.join(__dirname, '..', 'bin', 'safe-publish-latest');
 
+/** @param {string} command @param {string | undefined} tag @param {string} [cwd] */
 function run(command, tag, cwd = path.join(__dirname, '..')) {
+	/** @type {NodeJS.ProcessEnv} */
 	const fullEnv = {
 		...process.env,
 		npm_command: command, // eslint-disable-line camelcase

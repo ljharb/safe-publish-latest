@@ -3,6 +3,10 @@
 const test = require('tape');
 const { morph } = require('mock-env');
 
+/** @typedef {Record<string, string | undefined> | null} Env */
+/** @typedef {(t: import('tape').Test) => Promise<void>} TestFn */
+
+/** @type {<T>(callback: () => T, env: Env) => Promise<T>} */
 const mockEnv = async (callback, env) => new Promise((resolve) => {
 	resolve(morph(callback, env));
 });
@@ -10,6 +14,7 @@ const mockEnv = async (callback, env) => new Promise((resolve) => {
 const getLatestError = require('../');
 const fakeTag = require('./_fakeTag');
 
+/** @param {() => Promise<string>} fn @param {Env} env @param {string} expected @returns {TestFn} */
 function testResult(fn, env, expected) {
 	return async (t) => {
 		const result = await mockEnv(
@@ -20,6 +25,7 @@ function testResult(fn, env, expected) {
 	};
 }
 
+/** @param {() => Promise<string>} fn @param {Env} env @param {unknown} expected @returns {TestFn} */
 function testError(fn, env, expected) {
 	return async (t) => mockEnv(fn, env).then(
 		(result) => {
@@ -33,12 +39,14 @@ function testError(fn, env, expected) {
 
 test('getLatestError', (t) => {
 	t.test('env var override', testResult(
+		// @ts-expect-error name and version are unused in this case
 		() => getLatestError(null, null),
 		{ PUBLISH_LATEST_DANGEROUSLY: 'true' },
 		'$PUBLISH_LATEST_DANGEROUSLY override enabled.',
 	));
 
 	t.test('non-"latest" tag', testResult(
+		// @ts-expect-error name and version are unused in this case
 		() => getLatestError(null, null),
 		fakeTag('anything but latest'),
 		'Non-latest dist-tag detected.',

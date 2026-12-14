@@ -12,13 +12,16 @@ const {
 const { format } = require('util');
 const getTag = require('./getTag');
 
+/** @param {string} v */
 function isPrerelease(v) {
 	return prerelease(v) !== null;
 }
+/** @param {string} v */
 function isNotPrerelease(v) {
 	return !isPrerelease(v);
 }
 
+/** @type {typeof import('./getLatestError')} */
 module.exports = async function getLatestError(name, version) {
 	if (process.env.PUBLISH_LATEST_DANGEROUSLY === 'true') {
 		return '$PUBLISH_LATEST_DANGEROUSLY override enabled.';
@@ -32,7 +35,7 @@ module.exports = async function getLatestError(name, version) {
 		({ stdout: json } = await exec(`npm info ${name} versions --json --loglevel=info`));
 	} catch (err) {
 		// npm < 10 logs `npm ERR!`; npm 10+ logs `npm error`
-		if ((/^npm (?:ERR!|error) code E404$/m).test(err)) {
+		if ((/^npm (?:ERR!|error) code E404$/m).test(String(err))) {
 			return `v${version} is the first version published.`;
 		}
 		throw [
@@ -41,6 +44,7 @@ module.exports = async function getLatestError(name, version) {
 		];
 	}
 
+	/** @type {string[]} */
 	let allVersions;
 	try {
 		allVersions = [].concat(JSON.parse(json));
@@ -56,7 +60,8 @@ module.exports = async function getLatestError(name, version) {
 		return 'No non-prerelease versions detected.';
 	}
 
-	const max = maxSatisfying(versions, '*');
+	// eslint-disable-next-line no-extra-parens
+	const max = /** @type {string} */ (maxSatisfying(versions, '*'));
 	if (eq(version, max)) {
 		throw `Attempting to publish already-published version v${version}.`;
 	}
