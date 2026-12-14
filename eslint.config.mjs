@@ -41,7 +41,7 @@ export default [
 	},
 	{
 		files: [
-			'bin/safe-publish-latest',
+			'bin/safe-publish-latest.mjs',
 		],
 		rules: {
 			'dot-notation': [

@@ -17,6 +17,10 @@ Add "safe-publish-latest" to your `package.json`'s "prepublish" script, and inst
 
 It will only activate during an actual `npm publish` (or `npm stage publish`) - it will silently do nothing during installs, and will error when run directly.
 
+### Options
+
+- `--force-in-publish`: run the checks even when not in an `npm publish`. Only the bare flag, or its negation `--no-force-in-publish`, is accepted - a value like `--force-in-publish=true` is an error. When both are given, the last one wins.
+
 Example `package.json` excerpt with no other prepublish commands:
 ```json
 {
