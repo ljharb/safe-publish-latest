@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v3.0.0](https://github.com/ljharb/safe-publish-latest/compare/v2.1.0...v3.0.0) - 2026-12-13
+
+### Commits
+
+- [Refactor] replace `yargs` with `pargs` [`84565ed`](https://github.com/ljharb/safe-publish-latest/commit/84565ede43451f6f70e3966660d3c1bc2f08085a)
+- [Tests] increase coverage [`42f548d`](https://github.com/ljharb/safe-publish-latest/commit/42f548d6a65773865f5f9fefff6501324ec43a97)
+- [Breaking] require `node` `^22.20 || ^24.10 || &gt;= 25` [`215d27e`](https://github.com/ljharb/safe-publish-latest/commit/215d27e6a5e27fb96622a1f7d1aff031ab960e32)
+- [Tests] switch from nyc to c8 [`b9448fa`](https://github.com/ljharb/safe-publish-latest/commit/b9448fa29828048f9903f0623e007512429bf5b0)
+
 ## [v2.1.0](https://github.com/ljharb/safe-publish-latest/compare/v2.0.2...v2.1.0) - 2026-12-13
 
 ### Commits
