@@ -6,12 +6,15 @@ const { execFile } = require('child_process');
 
 const bin = path.join(__dirname, '..', 'bin', 'safe-publish-latest');
 
-function run(command, tag) {
+function run(command, tag, cwd = path.join(__dirname, '..')) {
 	const fullEnv = {
 		...process.env,
 		npm_command: command, // eslint-disable-line camelcase
 		npm_config_tag: tag, // eslint-disable-line camelcase
 	};
+	if (typeof tag === 'undefined') {
+		delete fullEnv.npm_config_tag;
+	}
 	delete fullEnv.npm_config_argv;
 	delete fullEnv.PUBLISH_LATEST_DANGEROUSLY;
 
@@ -21,7 +24,7 @@ function run(command, tag) {
 			[
 				bin,
 			],
-			{ cwd: path.join(__dirname, '..'), env: fullEnv },
+			{ cwd, env: fullEnv },
 			(error, stdout, stderr) => {
 				resolve({
 					code: error ? error.code : 0,
@@ -46,6 +49,28 @@ test('bin', (t) => {
 		st.equal(code, 0, 'exits successfully');
 		st.equal(stdout, 'Non-latest dist-tag detected.\nPublish away!\n', 'runs the checks');
 		st.equal(stderr, '', 'no warnings');
+	});
+
+	t.test('npm publish of a version earlier than "latest"', async (st) => {
+		const { code, stdout, stderr } = await run('publish', undefined, path.join(__dirname, 'fixtures', 'earlier'));
+		st.equal(code, 3, 'exits with an error');
+		st.equal(stdout, '', 'does not say to publish away');
+		st.match(
+			stderr,
+			/^Attempting to publish v0\.0\.5 as "latest", but it is not later than v0\.0\.8\.\n/,
+			'explains the failure',
+		);
+	});
+
+	t.test('npm stage publish of a prerelease version', async (st) => {
+		const { code, stdout, stderr } = await run('stage', undefined, path.join(__dirname, 'fixtures', 'prerelease'));
+		st.equal(code, 3, 'exits with an error');
+		st.equal(stdout, '', 'does not say to publish away');
+		st.match(
+			stderr,
+			/^Attempting to publish v9999\.0\.0-pre\.0 as "latest", but it is a prerelease version\.\n/,
+			'explains the failure',
+		);
 	});
 
 	t.test('non-publish command', async (st) => {

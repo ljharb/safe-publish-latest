@@ -67,7 +67,7 @@ module.exports = async function getLatestError(name, version) {
 		const msg = isPre
 			? format('Attempting to publish v%s as "latest", but it is a prerelease version.', version)
 			: format('Attempting to publish v%s as "latest", but it is not later than v%s.', version, max);
-		return [
+		throw [
 			msg,
 			'\nPossible Solutions:',
 			'\t1) Provide a dist-tag: `npm publish --tag=backport`, for example',

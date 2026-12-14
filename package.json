@@ -27,7 +27,7 @@
 		"prepublishOnly": "bin/safe-publish-latest",
 		"test": "npm run --silent tests-only",
 		"posttest": "npx npm@\">= 10.2\" audit --production",
-		"tests-only": "nyc tape 'test/*'",
+		"tests-only": "nyc tape 'test/*.js'",
 		"prelint": "eclint check $(git ls-files | xargs find 2> /dev/null | grep -vE 'node_modules|\\.git')",
 		"lint": "eslint .",
 		"version": "auto-changelog && git add CHANGELOG.md",
